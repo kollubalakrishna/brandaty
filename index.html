@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brandaty Outlet — Premium Brands, Outlet Prices | Riyadh</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Playfair Display', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: { 50: '#f0f7f5', 100: '#d9ece6', 200: '#b3d9cd', 300: '#8dbfb1', 400: '#6aa896', 500: '#4a8d7a', 600: '#3a7163', 700: '#2f5a50', 800: '#284841', 900: '#1B3A36' },
+            camel: { 100: '#F7F0E8', 200: '#EDDCC8', 300: '#D4B896', 400: '#C8956C', 500: '#B07D55' },
+            cream: '#FAFAF7',
+            warm: '#F5F0EB',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #F5F0EB;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #C8956C;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B07D55;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes marquee {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    @keyframes pulse-dot {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.4;
+      }
+    }
+
+    .animate-fadeInUp {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .animate-slideDown {
+      animation: slideDown 0.3s ease forwards;
+    }
+
+    .cart-drawer {
+      transform: translateX(100%);
+      transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .overlay {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 300ms ease;
+    }
+
+    .overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .search-modal {
+      opacity: 0;
+      pointer-events: none;
+      transition: all 300ms ease;
+      transform: translateY(-20px);
+    }
+
+    .search-modal.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .quick-view-modal {
+      opacity: 0;
+      pointer-events: none;
+      transition: all 300ms ease;
+      transform: scale(0.95);
+    }
+
+    .quick-view-modal.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: all 0.6s ease;
+    }
+
+    .scroll-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .product-card:hover .product-img {
+      transform: scale(1.06);
+    }
+
+    .product-card:hover .quick-actions {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .product-img {
+      transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .quick-actions {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 300ms ease;
+    }
+
+    .size-btn.active {
+      background: #1B3A36;
+      color: #fff;
+      border-color: #1B3A36;
+    }
+
+    .nav-link {
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #1B3A36;
+      transition: width 300ms ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .marquee-track {
+      animation: marquee 40s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    .category-card:hover .cat-overlay {
+      background: rgba(27, 58, 54, 0.55);
+    }
+
+    .category-card:hover .cat-img {
+      transform: scale(1.08);
+    }
+
+    .cat-img {
+      transition: transform 700ms ease;
+    }
+
+    .cat-overlay {
+      transition: background 400ms ease;
+    }
+
+    .toast-container {
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast-item {
+      animation: slideDown 0.3s ease forwards;
+      transition: all 300ms ease;
+    }
+
+    .toast-item.removing {
+      opacity: 0;
+      transform: translateX(100px);
+    }
+  </style>
+</head>
+
+<body class="bg-cream font-sans text-gray-900 overflow-x-hidden">
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar bg-brand-900 text-white py-2 overflow-hidden">
+    <div class="marquee-track flex items-center whitespace-nowrap">
+      <span class="text-xs tracking-widest uppercase mx-8">🔥 Summer Sale — Up to 70% Off</span>
+      <span class="text-xs text-brand-300 mx-4">✦</span>
+      <span class="text-xs tracking-widest uppercase mx-8">Free Delivery on Orders Over SAR 300</span>
+      <span class="text-xs text-brand-300 mx-4">✦</span>
+      <span class="text-xs tracking-widest uppercase mx-8">New Arrivals Every Week</span>
+      <span class="text-xs text-brand-300 mx-4">✦</span>
+      <span class="text-xs tracking-widest uppercase mx-8">100% Authentic Brands Guaranteed</span>
+      <span class="text-xs text-brand-300 mx-4">✦</span>
+      <span class="text-xs tracking-widest uppercase mx-8">🔥 Summer Sale — Up to 70% Off</span>
+      <span class="text-xs text-brand-300 mx-4">✦</span>
+      <span class="text-xs tracking-widest uppercase mx-8">Free Delivery on Orders Over SAR 300</span>
+      <span class="text-xs text-brand-300 mx-4">✦</span>
+      <span class="text-xs tracking-widest uppercase mx-8">New Arrivals Every Week</span>
+      <span class="text-xs text-brand-300 mx-4">✦</span>
+      <span class="text-xs tracking-widest uppercase mx-8">100% Authentic Brands Guaranteed</span>
+      <span class="text-xs text-brand-300 mx-4">✦</span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <button id="mobile-menu-btn"
+          class="lg:hidden w-10 h-10 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors">
+          <span class="iconify text-xl" data-icon="mdi:menu"></span>
+        </button>
+        <a href="#" class="flex items-center gap-2">
+          <span class="font-display text-2xl md:text-3xl font-bold text-brand-900 tracking-tight">Brandaty</span>
+          <span
+            class="hidden sm:inline-block text-[9px] font-semibold uppercase tracking-[0.2em] text-camel-400 bg-camel-100 px-2 py-0.5 rounded-full">Outlet</span>
+        </a>
+        <nav class="hidden lg:flex items-center gap-8">
+          <a href="#" class="nav-link text-sm font-medium text-brand-900">Home</a>
+          <a href="#categories"
+            class="nav-link text-sm font-medium text-gray-600 hover:text-brand-900 transition-colors">Shop</a>
+          <a href="#new-arrivals"
+            class="nav-link text-sm font-medium text-gray-600 hover:text-brand-900 transition-colors">New Arrivals</a>
+          <a href="#sale"
+            class="nav-link text-sm font-medium text-red-600 hover:text-red-700 transition-colors flex items-center gap-1">Sale
+            <span class="bg-red-600 text-white text-[8px] font-bold px-1.5 py-0.5 rounded-full">HOT</span></a>
+          <a href="#about"
+            class="nav-link text-sm font-medium text-gray-600 hover:text-brand-900 transition-colors">About</a>
+          <a href="#contact"
+            class="nav-link text-sm font-medium text-gray-600 hover:text-brand-900 transition-colors">Contact</a>
+        </nav>
+        <div class="flex items-center gap-1 md:gap-2">
+          <button id="search-btn"
+            class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors">
+            <span class="iconify text-xl text-gray-700" data-icon="mdi:magnify"></span>
+          </button>
+          <button onclick="toggleWishlist()"
+            class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors relative">
+            <span class="iconify text-xl text-gray-700" data-icon="mdi:heart-outline"></span>
+            <span id="wishlist-count"
+              class="absolute -top-0.5 -right-0.5 w-4 h-4 bg-red-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center hidden">0</span>
+          </button>
+          <button id="cart-btn"
+            class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors relative">
+            <span class="iconify text-xl text-gray-700" data-icon="mdi:shopping-outline"></span>
+            <span id="cart-count"
+              class="absolute -top-0.5 -right-0.5 w-5 h-5 bg-brand-900 text-white text-[10px] font-bold rounded-full flex items-center justify-center hidden">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-overlay" class="overlay fixed inset-0 z-[60] bg-black/40"></div>
+  <div id="mobile-drawer"
+    class="fixed top-0 left-0 bottom-0 w-80 max-w-[85vw] z-[70] bg-white transform -translate-x-full transition-transform duration-300">
+    <div class="p-6">
+      <div class="flex items-center justify-between mb-8">
+        <span class="font-display text-xl font-bold text-brand-900">Menu</span>
+        <button id="mobile-close"
+          class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100"><span
+            class="iconify text-xl" data-icon="mdi:close"></span></button>
+      </div>
+      <nav class="space-y-1">
+        <a href="#"
+          class="mobile-nav-link block px-4 py-3 text-base font-medium text-brand-900 bg-brand-50 rounded-xl">Home</a>
+        <a href="#categories"
+          class="mobile-nav-link block px-4 py-3 text-base font-medium text-gray-600 hover:text-brand-900 hover:bg-brand-50 rounded-xl transition-colors">Shop
+          All</a>
+        <a href="#new-arrivals"
+          class="mobile-nav-link block px-4 py-3 text-base font-medium text-gray-600 hover:text-brand-900 hover:bg-brand-50 rounded-xl transition-colors">New
+          Arrivals</a>
+        <a href="#sale"
+          class="mobile-nav-link block px-4 py-3 text-base font-medium text-red-600 hover:bg-red-50 rounded-xl transition-colors flex items-center gap-2">Sale
+          <span class="bg-red-600 text-white text-[8px] font-bold px-1.5 py-0.5 rounded-full">HOT</span></a>
+        <a href="#about"
+          class="mobile-nav-link block px-4 py-3 text-base font-medium text-gray-600 hover:text-brand-900 hover:bg-brand-50 rounded-xl transition-colors">About
+          Us</a>
+        <a href="#contact"
+          class="mobile-nav-link block px-4 py-3 text-base font-medium text-gray-600 hover:text-brand-900 hover:bg-brand-50 rounded-xl transition-colors">Contact</a>
+      </nav>
+      <div class="mt-8 pt-6 border-t border-gray-100">
+        <a href="tel:+966566009910"
+          class="flex items-center gap-3 px-4 py-3 text-sm font-medium text-brand-900 bg-brand-50 rounded-xl">
+          <span class="iconify text-lg" data-icon="mdi:phone"></span> +966 56 600 9910
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div id="search-modal" class="search-modal fixed inset-0 z-[80] bg-white/98 backdrop-blur-sm">
+    <div class="max-w-2xl mx-auto px-4 pt-24">
+      <div class="flex items-center gap-4 border-b-2 border-brand-900 pb-4">
+        <span class="iconify text-2xl text-brand-900" data-icon="mdi:magnify"></span>
+        <input id="search-input" type="text" placeholder="Search for brands, products..."
+          class="flex-1 text-2xl font-light bg-transparent outline-none placeholder-gray-300">
+        <button id="search-close"
+          class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100"><span
+            class="iconify text-xl" data-icon="mdi:close"></span></button>
+      </div>
+      <div class="mt-8">
+        <p class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-4">Popular Searches</p>
+        <div class="flex flex-wrap gap-2">
+          <span
+            class="px-4 py-2 bg-warm rounded-full text-sm text-gray-600 cursor-pointer hover:bg-brand-50 hover:text-brand-900 transition-colors">Nike
+            Sneakers</span>
+          <span
+            class="px-4 py-2 bg-warm rounded-full text-sm text-gray-600 cursor-pointer hover:bg-brand-50 hover:text-brand-900 transition-colors">Zara
+            Dresses</span>
+          <span
+            class="px-4 py-2 bg-warm rounded-full text-sm text-gray-600 cursor-pointer hover:bg-brand-50 hover:text-brand-900 transition-colors">Tommy
+            Hilfiger</span>
+          <span
+            class="px-4 py-2 bg-warm rounded-full text-sm text-gray-600 cursor-pointer hover:bg-brand-50 hover:text-brand-900 transition-colors">Abaya</span>
+          <span
+            class="px-4 py-2 bg-warm rounded-full text-sm text-gray-600 cursor-pointer hover:bg-brand-50 hover:text-brand-900 transition-colors">Kids
+            Sets</span>
+          <span
+            class="px-4 py-2 bg-warm rounded-full text-sm text-gray-600 cursor-pointer hover:bg-brand-50 hover:text-brand-900 transition-colors">Gucci
+            Bags</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="relative bg-warm overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <div class="grid lg:grid-cols-2 gap-0 items-center min-h-[85vh]">
+        <div class="py-16 lg:py-24 lg:pr-12">
+          <div class="animate-fadeInUp">
+            <span
+              class="inline-flex items-center gap-2 bg-brand-900 text-white text-[10px] font-semibold uppercase tracking-[0.15em] px-4 py-1.5 rounded-full mb-6">
+              <span class="w-1.5 h-1.5 rounded-full bg-camel-400 animate-pulse"></span> Riyadh's #1 Outlet Store
+            </span>
+          </div>
+          <h1
+            class="animate-fadeInUp font-display text-5xl md:text-6xl lg:text-7xl font-bold text-brand-900 leading-[1.05] tracking-tight mb-6">
+            Premium Fashion,<br><span class="text-camel-400">Outlet Prices.</span>
+          </h1>
+          <p class="animate-fadeInUp text-lg text-gray-500 font-light leading-relaxed max-w-md mb-8">Discover 500+
+            world-class brands at up to 70% off. Authentic luxury, unbeatable value — all under one roof in Riyadh.</p>
+          <div class="animate-fadeInUp flex flex-wrap gap-3">
+            <a href="#categories"
+              class="inline-flex items-center gap-2 bg-brand-900 text-white text-sm font-medium px-8 py-4 rounded-full hover:bg-brand-800 transition-colors">Shop
+              Now <span class="iconify" data-icon="mdi:arrow-right"></span></a>
+            <a href="#sale"
+              class="inline-flex items-center gap-2 bg-white text-brand-900 text-sm font-medium px-8 py-4 rounded-full border border-gray-200 hover:border-brand-900 transition-colors">View
+              Sale <span class="iconify text-red-500" data-icon="mdi:fire"></span></a>
+          </div>
+          <div class="animate-fadeInUp flex items-center gap-6 mt-10 pt-8 border-t border-gray-200/60">
+            <div class="flex items-center gap-1.5">
+              <div class="flex">
+                <span class="iconify text-yellow-400 text-base" data-icon="mdi:star"></span>
+                <span class="iconify text-yellow-400 text-base" data-icon="mdi:star"></span>
+                <span class="iconify text-yellow-400 text-base" data-icon="mdi:star"></span>
+                <span class="iconify text-yellow-400 text-base" data-icon="mdi:star"></span>
+                <span class="iconify text-yellow-400 text-base" data-icon="mdi:star-half-full"></span>
+              </div>
+              <span class="text-sm font-semibold text-brand-900">4.4</span>
+              <span class="text-xs text-gray-400">(971+)</span>
+            </div>
+            <div class="w-px h-5 bg-gray-200"></div>
+            <div class="flex items-center gap-1.5">
+              <span class="iconify text-brand-600 text-base" data-icon="mdi:shield-check"></span>
+              <span class="text-xs text-gray-500">100% Authentic</span>
+            </div>
+            <div class="w-px h-5 bg-gray-200 hidden sm:block"></div>
+            <div class="hidden sm:flex items-center gap-1.5">
+              <span class="iconify text-brand-600 text-base" data-icon="mdi:truck-delivery-outline"></span>
+              <span class="text-xs text-gray-500">Free Delivery 300+</span>
+            </div>
+          </div>
+        </div>
+        <div class="relative animate-fadeInUp">
+          <div class="relative h-[500px] lg:h-[85vh] overflow-hidden">
+            <!-- Fashion model in clothing -->
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900&h=1200&fit=crop&q=80"
+              alt="Fashion Collection" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-l from-transparent to-warm/30"></div>
+            <div
+              class="absolute bottom-8 left-8 right-8 bg-white/95 backdrop-blur-sm rounded-2xl p-5 shadow-lg border border-gray-100">
+              <div class="flex items-center gap-4">
+                <div class="w-14 h-14 rounded-xl bg-brand-50 flex items-center justify-center shrink-0">
+                  <span class="iconify text-brand-700 text-2xl" data-icon="mdi:clock-outline"></span>
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500" style="animation:pulse-dot 2s infinite;"></span>
+                    <span class="text-sm font-semibold text-brand-900" id="hero-status">Open Now — Closes 1 AM</span>
+                  </div>
+                  <p class="text-xs text-gray-400 mt-0.5">Uthman Ibn Affan Rd, An Nuzhah, Riyadh</p>
+                </div>
+                <a href="https://www.google.com/maps/search/Brandaty+Outlet+Riyadh" target="_blank"
+                  class="shrink-0 w-10 h-10 rounded-full bg-brand-900 text-white flex items-center justify-center hover:bg-brand-800 transition-colors">
+                  <span class="iconify text-lg" data-icon="mdi:directions"></span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CATEGORIES ==================== -->
+  <section id="categories" class="py-16 md:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <div class="flex items-end justify-between mb-10 scroll-reveal">
+        <div>
+          <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-camel-400">Collections</span>
+          <h2 class="font-display text-3xl md:text-4xl font-bold text-brand-900 mt-1">Shop by Category</h2>
+        </div>
+        <a href="#products"
+          class="hidden md:flex items-center gap-1 text-sm font-medium text-brand-900 hover:text-camel-400 transition-colors">View
+          All <span class="iconify" data-icon="mdi:arrow-right"></span></a>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
+        <!-- Men -->
+        <div class="category-card group relative rounded-2xl overflow-hidden cursor-pointer aspect-[3/4] scroll-reveal"
+          onclick="filterProducts('men')">
+          <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600&h=800&fit=crop&q=80"
+            alt="Men's Clothing" class="cat-img w-full h-full object-cover">
+          <div class="cat-overlay absolute inset-0 bg-brand-900/40 flex flex-col justify-end p-5 md:p-6">
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-camel-300 mb-1">Up to 60% Off</span>
+            <h3 class="font-display text-xl md:text-2xl font-bold text-white">Men's</h3>
+            <span class="text-xs text-white/70 mt-1">Suits, Shirts, Sneakers</span>
+          </div>
+        </div>
+        <!-- Women -->
+        <div class="category-card group relative rounded-2xl overflow-hidden cursor-pointer aspect-[3/4] scroll-reveal"
+          onclick="filterProducts('women')">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&h=800&fit=crop&q=80"
+            alt="Women's Clothing" class="cat-img w-full h-full object-cover">
+          <div class="cat-overlay absolute inset-0 bg-brand-900/40 flex flex-col justify-end p-5 md:p-6">
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-camel-300 mb-1">Up to 70% Off</span>
+            <h3 class="font-display text-xl md:text-2xl font-bold text-white">Women's</h3>
+            <span class="text-xs text-white/70 mt-1">Dresses, Abayas, Bags</span>
+          </div>
+        </div>
+        <!-- Kids -->
+        <div class="category-card group relative rounded-2xl overflow-hidden cursor-pointer aspect-[3/4] scroll-reveal"
+          onclick="filterProducts('kids')">
+          <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=600&h=800&fit=crop&q=80"
+            alt="Kids' Clothing" class="cat-img w-full h-full object-cover">
+          <div class="cat-overlay absolute inset-0 bg-brand-900/40 flex flex-col justify-end p-5 md:p-6">
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-camel-300 mb-1">Up to 50% Off</span>
+            <h3 class="font-display text-xl md:text-2xl font-bold text-white">Kids'</h3>
+            <span class="text-xs text-white/70 mt-1">Sets, Sportswear, Casual</span>
+          </div>
+        </div>
+        <!-- Accessories -->
+        <div class="category-card group relative rounded-2xl overflow-hidden cursor-pointer aspect-[3/4] scroll-reveal"
+          onclick="filterProducts('all')">
+          <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?w=600&h=800&fit=crop&q=80"
+            alt="Fashion Accessories" class="cat-img w-full h-full object-cover">
+          <div class="cat-overlay absolute inset-0 bg-brand-900/40 flex flex-col justify-end p-5 md:p-6">
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-camel-300 mb-1">Up to 55% Off</span>
+            <h3 class="font-display text-xl md:text-2xl font-bold text-white">Accessories</h3>
+            <span class="text-xs text-white/70 mt-1">Bags, Watches, Belts</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PRODUCTS ==================== -->
+  <section id="products" class="py-16 md:py-24 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-10 gap-4 scroll-reveal">
+        <div>
+          <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-camel-400">Curated for You</span>
+          <h2 class="font-display text-3xl md:text-4xl font-bold text-brand-900 mt-1">Featured Products</h2>
+        </div>
+        <div class="flex items-center gap-2 overflow-x-auto pb-2">
+          <button onclick="filterProducts('all')"
+            class="filter-btn active shrink-0 text-xs font-medium px-5 py-2 rounded-full border transition-all"
+            data-filter="all">All</button>
+          <button onclick="filterProducts('men')"
+            class="filter-btn shrink-0 text-xs font-medium px-5 py-2 rounded-full border transition-all"
+            data-filter="men">Men</button>
+          <button onclick="filterProducts('women')"
+            class="filter-btn shrink-0 text-xs font-medium px-5 py-2 rounded-full border transition-all"
+            data-filter="women">Women</button>
+          <button onclick="filterProducts('kids')"
+            class="filter-btn shrink-0 text-xs font-medium px-5 py-2 rounded-full border transition-all"
+            data-filter="kids">Kids</button>
+        </div>
+      </div>
+      <div id="products-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5"></div>
+      <div class="text-center mt-12 scroll-reveal">
+        <button id="load-more-btn" onclick="loadMore()"
+          class="inline-flex items-center gap-2 text-sm font-medium px-8 py-3.5 rounded-full border-2 border-brand-900 text-brand-900 hover:bg-brand-900 hover:text-white transition-all">Load
+          More Products <span class="iconify" data-icon="mdi:arrow-down"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SALE BANNER ==================== -->
+  <section id="sale" class="py-16 md:py-24 bg-brand-900 relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-camel-400/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+    <div class="absolute bottom-0 left-0 w-72 h-72 bg-brand-400/10 rounded-full translate-y-1/2 -translate-x-1/2"></div>
+    <div class="max-w-7xl mx-auto px-4 md:px-8 relative z-10">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div class="scroll-reveal">
+          <span
+            class="inline-block bg-red-500 text-white text-[10px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-6">Limited
+            Time Offer</span>
+          <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-4">Summer
+            Sale<br><span class="text-camel-400">Up to 70% Off</span></h2>
+          <p class="text-brand-200 font-light leading-relaxed max-w-md mb-8">Don't miss out on incredible deals from the
+            world's best fashion brands. Shop before your size is gone!</p>
+          <a href="#products"
+            class="inline-flex items-center gap-2 bg-white text-brand-900 text-sm font-semibold px-8 py-4 rounded-full hover:bg-cream transition-colors">Shop
+            the Sale <span class="iconify" data-icon="mdi:arrow-right"></span></a>
+        </div>
+        <div class="grid grid-cols-2 gap-3 scroll-reveal">
+          <!-- Fashion sale images -->
+          <div class="rounded-2xl overflow-hidden aspect-[3/4]">
+            <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=400&h=530&fit=crop&q=80"
+              alt="Clothing Sale" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="rounded-2xl overflow-hidden aspect-[3/4] mt-8">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=530&fit=crop&q=80"
+              alt="Fashion Sale" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== NEW ARRIVALS ==================== -->
+  <section id="new-arrivals" class="py-16 md:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <div class="flex items-end justify-between mb-10 scroll-reveal">
+        <div>
+          <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-camel-400">Just Landed</span>
+          <h2 class="font-display text-3xl md:text-4xl font-bold text-brand-900 mt-1">New Arrivals</h2>
+        </div>
+        <a href="#products"
+          class="hidden md:flex items-center gap-1 text-sm font-medium text-brand-900 hover:text-camel-400 transition-colors">View
+          All <span class="iconify" data-icon="mdi:arrow-right"></span></a>
+      </div>
+      <div id="new-arrivals-grid" class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5"></div>
+    </div>
+  </section>
+
+  <!-- ==================== WHY US ==================== -->
+  <section id="about" class="py-16 md:py-24 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <div class="text-center mb-14 scroll-reveal">
+        <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-camel-400">Why Brandaty</span>
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-brand-900 mt-1">Why Riyadh Loves Us</h2>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white rounded-2xl p-6 text-center hover:shadow-lg transition-shadow scroll-reveal">
+          <div class="w-14 h-14 rounded-2xl bg-brand-50 flex items-center justify-center mx-auto mb-4"><span
+              class="iconify text-brand-700 text-2xl" data-icon="mdi:shield-check"></span></div>
+          <h3 class="font-semibold text-brand-900 mb-2">100% Authentic</h3>
+          <p class="text-sm text-gray-500 font-light leading-relaxed">Every item verified genuine. No fakes, ever —
+            that's our promise.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 text-center hover:shadow-lg transition-shadow scroll-reveal">
+          <div class="w-14 h-14 rounded-2xl bg-red-50 flex items-center justify-center mx-auto mb-4"><span
+              class="iconify text-red-500 text-2xl" data-icon="mdi:tag-heart"></span></div>
+          <h3 class="font-semibold text-brand-900 mb-2">Up to 70% Off</h3>
+          <p class="text-sm text-gray-500 font-light leading-relaxed">Premium brands at outlet prices. Save big on every
+            purchase.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 text-center hover:shadow-lg transition-shadow scroll-reveal">
+          <div class="w-14 h-14 rounded-2xl bg-camel-100 flex items-center justify-center mx-auto mb-4"><span
+              class="iconify text-camel-500 text-2xl" data-icon="mdi:store"></span></div>
+          <h3 class="font-semibold text-brand-900 mb-2">500+ Brands</h3>
+          <p class="text-sm text-gray-500 font-light leading-relaxed">From luxury labels to everyday essentials — all
+            under one roof.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 text-center hover:shadow-lg transition-shadow scroll-reveal">
+          <div class="w-14 h-14 rounded-2xl bg-purple-50 flex items-center justify-center mx-auto mb-4"><span
+              class="iconify text-purple-500 text-2xl" data-icon="mdi:truck-delivery"></span></div>
+          <h3 class="font-semibold text-brand-900 mb-2">Free Delivery</h3>
+          <p class="text-sm text-gray-500 font-light leading-relaxed">Free shipping on orders over SAR 300 across Saudi
+            Arabia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== REVIEWS ==================== -->
+  <section class="py-16 md:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <div class="text-center mb-14 scroll-reveal">
+        <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-camel-400">Testimonials</span>
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-brand-900 mt-1">Loved by 971+ Customers</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="bg-cream rounded-2xl p-6 scroll-reveal">
+          <div class="flex gap-0.5 mb-3"><span class="iconify text-yellow-400" data-icon="mdi:star"></span><span
+              class="iconify text-yellow-400" data-icon="mdi:star"></span><span class="iconify text-yellow-400"
+              data-icon="mdi:star"></span><span class="iconify text-yellow-400" data-icon="mdi:star"></span><span
+              class="iconify text-yellow-400" data-icon="mdi:star"></span></div>
+          <p class="text-sm text-gray-600 font-light leading-relaxed mb-5">"Absolutely love this place! The brand
+            selection is incredible and the prices are genuinely discounted. I bought a Ralph Lauren polo for 65% off.
+            My new go-to shopping spot!"</p>
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-full bg-brand-100 flex items-center justify-center text-sm font-bold text-brand-700">
+              N</div>
+            <div>
+              <div class="text-sm font-semibold text-brand-900">Nora Al-Rashid</div>
+              <div class="text-xs text-gray-400">Verified Customer</div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-cream rounded-2xl p-6 scroll-reveal">
+          <div class="flex gap-0.5 mb-3"><span class="iconify text-yellow-400" data-icon="mdi:star"></span><span
+              class="iconify text-yellow-400" data-icon="mdi:star"></span><span class="iconify text-yellow-400"
+              data-icon="mdi:star"></span><span class="iconify text-yellow-400" data-icon="mdi:star"></span><span
+              class="iconify text-yellow-400" data-icon="mdi:star"></span></div>
+          <p class="text-sm text-gray-600 font-light leading-relaxed mb-5">"Best outlet experience in Saudi. The store
+            is huge, well-organized, and the staff is super helpful. Found amazing deals on Tommy Hilfiger and Nike.
+            Open late too!"</p>
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-full bg-camel-100 flex items-center justify-center text-sm font-bold text-camel-500">
+              K</div>
+            <div>
+              <div class="text-sm font-semibold text-brand-900">Khalid Mansour</div>
+              <div class="text-xs text-gray-400">Verified Customer</div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-cream rounded-2xl p-6 scroll-reveal">
+          <div class="flex gap-0.5 mb-3"><span class="iconify text-yellow-400" data-icon="mdi:star"></span><span
+              class="iconify text-yellow-400" data-icon="mdi:star"></span><span class="iconify text-yellow-400"
+              data-icon="mdi:star"></span><span class="iconify text-yellow-400" data-icon="mdi:star"></span><span
+              class="iconify text-gray-200" data-icon="mdi:star"></span></div>
+          <p class="text-sm text-gray-600 font-light leading-relaxed mb-5">"Great place for family shopping! Sections
+            for everyone — men, women, and kids. The abaya collection is stunning and affordable. Highly recommend
+            visiting during sale season."</p>
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-full bg-red-50 flex items-center justify-center text-sm font-bold text-red-500">S
+            </div>
+            <div>
+              <div class="text-sm font-semibold text-brand-900">Sara Al-Otaibi</div>
+              <div class="text-xs text-gray-400">Verified Customer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT ==================== -->
+  <section id="contact" class="py-16 md:py-24 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <div class="text-center mb-14 scroll-reveal">
+        <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-camel-400">Visit Us</span>
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-brand-900 mt-1">Come Visit Our Store</h2>
+      </div>
+      <div class="grid lg:grid-cols-5 gap-5">
+        <div class="lg:col-span-3 rounded-2xl overflow-hidden h-[400px] md:h-[500px] scroll-reveal">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3621.5!2d46.675!3d24.713!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDQyJzQ2LjgiTiA0NsKwNDAnMzAuMCJF!5e0!3m2!1sen!2ssa!4v1700000000000"
+            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+            class="grayscale hover:grayscale-0 transition-all duration-500"></iframe>
+        </div>
+        <div class="lg:col-span-2 space-y-4">
+          <div class="bg-white rounded-2xl p-6 scroll-reveal">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-brand-50 flex items-center justify-center"><span
+                  class="iconify text-brand-700 text-lg" data-icon="mdi:map-marker"></span></div>
+              <h3 class="font-semibold text-brand-900">Address</h3>
+            </div>
+            <p class="text-sm text-gray-500 ml-13 leading-relaxed">Uthman Ibn Affan Rd, An Nuzhah,<br>Riyadh 11564,
+              Saudi Arabia</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 scroll-reveal">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-brand-50 flex items-center justify-center"><span
+                  class="iconify text-brand-700 text-lg" data-icon="mdi:clock-outline"></span></div>
+              <h3 class="font-semibold text-brand-900">Working Hours</h3>
+            </div>
+            <div class="text-sm text-gray-500 ml-13 space-y-1">
+              <div class="flex justify-between"><span>Sat – Thu</span><span class="font-medium text-brand-900">10 AM – 1
+                  AM</span></div>
+              <div class="flex justify-between"><span>Friday</span><span class="font-medium text-brand-900">2 PM – 1
+                  AM</span></div>
+              <div class="flex items-center gap-1.5 mt-2"><span class="w-2 h-2 rounded-full bg-emerald-500"
+                  style="animation:pulse-dot 2s infinite;"></span><span class="text-xs font-medium text-emerald-600"
+                  id="contact-status">Open Now</span></div>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-6 scroll-reveal">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-brand-50 flex items-center justify-center"><span
+                  class="iconify text-brand-700 text-lg" data-icon="mdi:phone"></span></div>
+              <h3 class="font-semibold text-brand-900">Call Us</h3>
+            </div>
+            <a href="tel:+966566009910"
+              class="text-lg font-semibold text-brand-900 hover:text-camel-400 transition-colors ml-13">+966 56 600
+              9910</a>
+          </div>
+          <div class="bg-white rounded-2xl p-6 scroll-reveal">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-brand-50 flex items-center justify-center"><span
+                  class="iconify text-brand-700 text-lg" data-icon="mdi:share-variant"></span></div>
+              <h3 class="font-semibold text-brand-900">Get Directions</h3>
+            </div>
+            <div class="flex gap-2 ml-13">
+              <a href="https://www.google.com/maps/search/Brandaty+Outlet+Riyadh" target="_blank"
+                class="flex items-center gap-1.5 text-xs font-medium px-4 py-2 bg-brand-900 text-white rounded-full hover:bg-brand-800 transition-colors"><span
+                  class="iconify" data-icon="mdi:google"></span> Maps</a>
+              <a href="https://wa.me/966566009910" target="_blank"
+                class="flex items-center gap-1.5 text-xs font-medium px-4 py-2 bg-emerald-500 text-white rounded-full hover:bg-emerald-600 transition-colors"><span
+                  class="iconify" data-icon="mdi:whatsapp"></span> WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== NEWSLETTER ==================== -->
+  <section class="py-16 md:py-24 bg-brand-900 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-5">
+      <div class="absolute top-10 left-10 w-40 h-40 border border-white rounded-full"></div>
+      <div class="absolute bottom-10 right-10 w-64 h-64 border border-white rounded-full"></div>
+    </div>
+    <div class="max-w-2xl mx-auto px-4 md:px-8 text-center relative z-10">
+      <div class="scroll-reveal">
+        <span class="iconify text-camel-400 text-4xl mb-4 block mx-auto" data-icon="mdi:email-heart-outline"></span>
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-white mb-3">Stay in the Loop</h2>
+        <p class="text-brand-200 font-light mb-8 max-w-md mx-auto">Get exclusive deals, early sale access, and new
+          arrival alerts delivered to your inbox.</p>
+        <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+          <input type="email" id="email-input" placeholder="Your email address" required
+            class="flex-1 bg-white/10 border border-white/20 rounded-full px-6 py-3.5 text-sm text-white placeholder-white/40 outline-none focus:border-camel-400 transition-colors">
+          <button type="submit"
+            class="bg-camel-400 text-brand-900 text-sm font-semibold px-6 py-3.5 rounded-full hover:bg-camel-300 transition-colors shrink-0">Subscribe</button>
+        </form>
+        <p class="text-xs text-brand-400 mt-4">No spam. Unsubscribe anytime.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-brand-900 border-t border-white/10 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <div>
+          <a href="#" class="flex items-center gap-2 mb-4"><span
+              class="font-display text-2xl font-bold text-white">Brandaty</span><span
+              class="text-[8px] font-semibold uppercase tracking-[0.15em] text-camel-400 bg-camel-400/10 px-2 py-0.5 rounded-full">Outlet</span></a>
+          <p class="text-sm text-brand-300 font-light leading-relaxed mb-5">Riyadh's premier outlet for authentic
+            premium fashion brands at unbeatable prices.</p>
+          <div class="flex gap-2">
+            <a href="#"
+              class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/15 transition-colors"><span
+                class="iconify text-white text-base" data-icon="mdi:instagram"></span></a>
+            <a href="#"
+              class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/15 transition-colors"><span
+                class="iconify text-white text-base" data-icon="mdi:twitter"></span></a>
+            <a href="#"
+              class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/15 transition-colors"><span
+                class="iconify text-white text-base" data-icon="mdi:snapchat"></span></a>
+            <a href="https://wa.me/966566009910"
+              class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/15 transition-colors"><span
+                class="iconify text-white text-base" data-icon="mdi:whatsapp"></span></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold text-white mb-4">Shop</h4>
+          <ul class="space-y-2.5">
+            <li><a href="#" class="text-sm text-brand-300 hover:text-white transition-colors">Men's Clothing</a></li>
+            <li><a href="#" class="text-sm text-brand-300 hover:text-white transition-colors">Women's Clothing</a></li>
+            <li><a href="#" class="text-sm text-brand-300 hover:text-white transition-colors">Kids' Clothing</a></li>
+            <li><a href="#" class="text-sm text-brand-300 hover:text-white transition-colors">Accessories</a></li>
+            <li><a href="#sale" class="text-sm text-red-400 hover:text-red-300 transition-colors">Sale</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold text-white mb-4">Company</h4>
+          <ul class="space-y-2.5">
+            <li><a href="#about" class="text-sm text-brand-300 hover:text-white transition-colors">About Us</a></li>
+            <li><a href="#contact" class="text-sm text-brand-300 hover:text-white transition-colors">Store Location</a>
+            </li>
+            <li><a href="#" class="text-sm text-brand-300 hover:text-white transition-colors">Careers</a></li>
+            <li><a href="#" class="text-sm text-brand-300 hover:text-white transition-colors">Privacy Policy</a></li>
+            <li><a href="#" class="text-sm text-brand-300 hover:text-white transition-colors">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold text-white mb-4">Contact</h4>
+          <ul class="space-y-2.5">
+            <li class="flex items-start gap-2"><span class="iconify text-brand-400 text-base mt-0.5"
+                data-icon="mdi:map-marker"></span><span class="text-sm text-brand-300">Uthman Ibn Affan Rd, An Nuzhah,
+                Riyadh</span></li>
+            <li class="flex items-center gap-2"><span class="iconify text-brand-400 text-base"
+                data-icon="mdi:phone"></span><a href="tel:+966566009910"
+                class="text-sm text-brand-300 hover:text-white transition-colors">+966 56 600 9910</a></li>
+            <li class="flex items-center gap-2"><span class="iconify text-brand-400 text-base"
+                data-icon="mdi:clock-outline"></span><span class="text-sm text-brand-300">Open till 1:00 AM</span></li>
+          </ul>
+          <div class="mt-5 pt-4 border-t border-white/10">
+            <p class="text-xs text-brand-400 mb-2">We Accept</p>
+            <div class="flex items-center gap-2">
+              <div class="bg-white/10 rounded px-2 py-1"><span class="iconify text-white text-lg"
+                  data-icon="mdi:credit-card"></span></div>
+              <div class="bg-white/10 rounded px-2 py-1 text-[8px] font-bold text-white">VISA</div>
+              <div class="bg-white/10 rounded px-2 py-1 text-[8px] font-bold text-white">MC</div>
+              <div class="bg-white/10 rounded px-2 py-1 text-[8px] font-bold text-white">MADA</div>
+              <div class="bg-white/10 rounded px-2 py-1 text-[8px] font-bold text-white">STC</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-xs text-brand-400">&copy; 2025 Brandaty Outlet. All rights reserved.</p>
+        <p class="text-xs text-brand-500">Designed with ❤️ in Riyadh</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CART DRAWER ==================== -->
+  <div id="cart-overlay" class="overlay fixed inset-0 z-[90] bg-black/40"></div>
+  <div id="cart-drawer"
+    class="cart-drawer fixed top-0 right-0 bottom-0 w-full max-w-md z-[95] bg-white shadow-2xl flex flex-col">
+    <div class="flex items-center justify-between p-6 border-b border-gray-100">
+      <h3 class="font-display text-xl font-bold text-brand-900">Shopping Bag <span id="cart-drawer-count"
+          class="text-sm font-sans font-normal text-gray-400">(0)</span></h3>
+      <button id="cart-close"
+        class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors"><span
+          class="iconify text-xl text-gray-500" data-icon="mdi:close"></span></button>
+    </div>
+    <div id="cart-items" class="flex-1 overflow-y-auto p-6">
+      <div id="cart-empty" class="flex flex-col items-center justify-center h-full text-center">
+        <span class="iconify text-6xl text-gray-200 mb-4" data-icon="mdi:shopping-outline"></span>
+        <p class="font-semibold text-gray-900 mb-1">Your bag is empty</p>
+        <p class="text-sm text-gray-400 mb-6">Looks like you haven't added anything yet.</p>
+        <button onclick="closeCart()"
+          class="bg-brand-900 text-white text-sm font-medium px-6 py-3 rounded-full hover:bg-brand-800 transition-colors">Continue
+          Shopping</button>
+      </div>
+      <div id="cart-list" class="space-y-4 hidden"></div>
+    </div>
+    <div id="cart-footer" class="border-t border-gray-100 p-6 hidden">
+      <div class="flex justify-between mb-2"><span class="text-sm text-gray-500">Subtotal</span><span id="cart-subtotal"
+          class="text-sm font-semibold text-brand-900">SAR 0</span></div>
+      <div class="flex justify-between mb-4"><span class="text-sm text-gray-500">Delivery</span><span id="cart-delivery"
+          class="text-sm font-medium text-emerald-600">Free</span></div>
+      <div class="flex justify-between mb-6 pt-3 border-t border-gray-100"><span
+          class="font-semibold text-brand-900">Total</span><span id="cart-total"
+          class="font-bold text-lg text-brand-900">SAR 0</span></div>
+      <button onclick="checkout()"
+        class="w-full bg-brand-900 text-white text-sm font-semibold py-4 rounded-full hover:bg-brand-800 transition-colors flex items-center justify-center gap-2"><span
+          class="iconify" data-icon="mdi:lock"></span> Checkout</button>
+      <p class="text-center text-[10px] text-gray-400 mt-3">Secure checkout · Free returns within 14 days</p>
+    </div>
+  </div>
+
+  <!-- ==================== QUICK VIEW MODAL ==================== -->
+  <div id="qv-overlay" class="overlay fixed inset-0 z-[100] bg-black/50"></div>
+  <div id="qv-modal"
+    class="quick-view-modal fixed inset-4 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:max-w-3xl md:w-full md:max-h-[85vh] z-[105] bg-white rounded-2xl overflow-hidden shadow-2xl">
+    <button onclick="closeQuickView()"
+      class="absolute top-4 right-4 z-10 w-9 h-9 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-colors shadow"><span
+        class="iconify text-lg" data-icon="mdi:close"></span></button>
+    <div class="grid md:grid-cols-2 h-full">
+      <div class="aspect-square md:aspect-auto bg-gray-50"><img id="qv-image" src="" alt=""
+          class="w-full h-full object-cover"></div>
+      <div class="p-6 md:p-8 overflow-y-auto">
+        <span id="qv-brand" class="text-[10px] font-semibold uppercase tracking-widest text-camel-400"></span>
+        <h3 id="qv-name" class="font-display text-xl font-bold text-brand-900 mt-1 mb-2"></h3>
+        <div class="flex items-center gap-2 mb-4">
+          <span id="qv-price" class="text-lg font-bold text-brand-900"></span>
+          <span id="qv-original" class="text-sm text-gray-400 line-through"></span>
+          <span id="qv-discount" class="text-xs font-bold text-red-500 bg-red-50 px-2 py-0.5 rounded-full"></span>
+        </div>
+        <p class="text-sm text-gray-500 font-light leading-relaxed mb-5">Premium quality authentic product from Brandaty
+          Outlet. 100% genuine with original tags and packaging.</p>
+        <div class="mb-5">
+          <p class="text-xs font-semibold uppercase tracking-wider text-gray-900 mb-2">Size</p>
+          <div id="qv-sizes" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div class="mb-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-gray-900 mb-2">Quantity</p>
+          <div class="flex items-center border border-gray-200 rounded-full w-fit">
+            <button onclick="changeQvQty(-1)"
+              class="w-10 h-10 flex items-center justify-center text-gray-500 hover:text-brand-900 transition-colors"><span
+                class="iconify" data-icon="mdi:minus"></span></button>
+            <span id="qv-qty" class="w-10 text-center text-sm font-semibold">1</span>
+            <button onclick="changeQvQty(1)"
+              class="w-10 h-10 flex items-center justify-center text-gray-500 hover:text-brand-900 transition-colors"><span
+                class="iconify" data-icon="mdi:plus"></span></button>
+          </div>
+        </div>
+        <button id="qv-add-btn" onclick="addFromQuickView()"
+          class="w-full bg-brand-900 text-white text-sm font-semibold py-4 rounded-full hover:bg-brand-800 transition-colors flex items-center justify-center gap-2"><span
+            class="iconify" data-icon="mdi:shopping-outline"></span> Add to Bag</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/966566009910" target="_blank"
+    class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 transition-colors flex items-center justify-center shadow-lg shadow-emerald-500/30 group">
+    <span class="iconify text-white text-2xl" data-icon="mdi:whatsapp"></span>
+  </a>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // ========== PRODUCT DATA — ALL FASHION/CLOTHING IMAGES ==========
+    const allProducts = [
+      { id: 1, name: "Classic Bomber Jacket", brand: "Tommy Hilfiger", price: 299, original: 749, category: "men", image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500&h=660&fit=crop&q=80", sizes: ["S", "M", "L", "XL"] },
+      { id: 2, name: "Elegant Maxi Dress", brand: "ZARA", price: 199, original: 399, category: "women", image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500&h=660&fit=crop&q=80", sizes: ["XS", "S", "M", "L"] },
+      { id: 3, name: "Air Max Sport Sneakers", brand: "Nike", price: 349, original: 649, category: "men", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=660&fit=crop&q=80", sizes: ["40", "41", "42", "43", "44"] },
+      { id: 4, name: "Designer Crossbody Bag", brand: "Gucci", price: 899, original: 1999, category: "women", image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500&h=660&fit=crop&q=80", sizes: ["One Size"] },
+      { id: 5, name: "Kids Sport Set", brand: "Adidas", price: 149, original: 249, category: "kids", image: "https://images.unsplash.com/photo-1503944583220-79d8926ad5e2?w=500&h=660&fit=crop&q=80", sizes: ["4Y", "6Y", "8Y", "10Y"] },
+      { id: 6, name: "Classic Polo Shirt", brand: "Ralph Lauren", price: 179, original: 499, category: "men", image: "https://images.unsplash.com/photo-1625910513413-5fc421e0a0d7?w=500&h=660&fit=crop&q=80", sizes: ["S", "M", "L", "XL"] },
+      { id: 7, name: "Designer Heel Shoes", brand: "Versace", price: 599, original: 1199, category: "women", image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500&h=660&fit=crop&q=80", sizes: ["36", "37", "38", "39", "40"] },
+      { id: 8, name: "Kids Summer Dress", brand: "H&M", price: 79, original: 149, category: "kids", image: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=500&h=660&fit=crop&q=80", sizes: ["3Y", "5Y", "7Y", "9Y"] },
+      { id: 9, name: "Slim Fit Chinos", brand: "Calvin Klein", price: 189, original: 399, category: "men", image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=500&h=660&fit=crop&q=80", sizes: ["28", "30", "32", "34", "36"] },
+      { id: 10, name: "Silk Evening Gown", brand: "Versace", price: 799, original: 1899, category: "women", image: "https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=500&h=660&fit=crop&q=80", sizes: ["XS", "S", "M", "L"] },
+      { id: 11, name: "Denim Jacket", brand: "Levi's", price: 249, original: 499, category: "men", image: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=500&h=660&fit=crop&q=80", sizes: ["S", "M", "L", "XL"] },
+      { id: 12, name: "Kids Casual Hoodie", brand: "Nike", price: 99, original: 189, category: "kids", image: "https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=500&h=660&fit=crop&q=80", sizes: ["4Y", "6Y", "8Y", "10Y"] },
+      { id: 13, name: "Cashmere Sweater", brand: "Ralph Lauren", price: 399, original: 899, category: "men", image: "https://images.unsplash.com/photo-1434389677669-e08b4cda3a94?w=500&h=660&fit=crop&q=80", sizes: ["S", "M", "L", "XL"] },
+      { id: 14, name: "Floral Midi Skirt", brand: "ZARA", price: 159, original: 299, category: "women", image: "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=500&h=660&fit=crop&q=80", sizes: ["XS", "S", "M", "L"] },
+      { id: 15, name: "Leather Belt", brand: "Gucci", price: 349, original: 699, category: "men", image: "https://images.unsplash.com/photo-1624222297242-6bbb84a1a798?w=500&h=660&fit=crop&q=80", sizes: ["80", "85", "90", "95"] },
+      { id: 16, name: "Kids Party Dress", brand: "ZARA", price: 119, original: 229, category: "kids", image: "https://images.unsplash.com/photo-1543269865-cbf427effbad?w=500&h=660&fit=crop&q=80", sizes: ["3Y", "5Y", "7Y", "9Y"] },
+    ];
+
+    const newArrivals = [
+      { id: 101, name: "Oversized Blazer", brand: "ZARA", price: 399, original: 799, category: "women", image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500&h=660&fit=crop&q=80", sizes: ["S", "M", "L"] },
+      { id: 102, name: "Running Shoes Pro", brand: "Puma", price: 299, original: 549, category: "men", image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=500&h=660&fit=crop&q=80", sizes: ["40", "41", "42", "43"] },
+      { id: 103, name: "Embroidered Abaya", brand: "Local Designer", price: 259, original: 499, category: "women", image: "https://images.unsplash.com/photo-1590073242678-70ee3fc28e8e?w=500&h=660&fit=crop&q=80", sizes: ["S", "M", "L", "XL"] },
+      { id: 104, name: "Graphic Print T-Shirt", brand: "Nike", price: 129, original: 249, category: "men", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&h=660&fit=crop&q=80", sizes: ["S", "M", "L", "XL"] },
+    ];
+
+    let cart = [];
+    let wishlist = [];
+    let currentQvProduct = null;
+    let selectedSize = null;
+    let qvQty = 1;
+
+    // ========== RENDER ==========
+    function renderProducts(products, containerId) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = products.map(p => {
+        const discount = Math.round((1 - p.price / p.original) * 100);
+        const inWishlist = wishlist.includes(p.id);
+        return `
+          <div class="product-item group" data-category="${p.category}" data-id="${p.id}">
+            <div class="product-card bg-white rounded-2xl overflow-hidden border border-gray-100 hover:shadow-xl transition-shadow">
+              <div class="relative aspect-[3/4] overflow-hidden bg-gray-50">
+                <img src="${p.image}" alt="${p.name}" class="product-img w-full h-full object-cover" loading="lazy">
+                <div class="absolute top-3 left-3 bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">-${discount}%</div>
+                <button onclick="event.stopPropagation();toggleWishlistItem(${p.id})" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-sm hover:bg-white transition-colors">
+                  <span class="iconify text-base ${inWishlist ? 'text-red-500' : 'text-gray-400'}" data-icon="${inWishlist ? 'mdi:heart' : 'mdi:heart-outline'}"></span>
+                </button>
+                <div class="quick-actions absolute bottom-3 left-3 right-3 flex gap-2">
+                  <button onclick="openQuickView(${p.id})" class="flex-1 bg-white/95 backdrop-blur-sm text-brand-900 text-xs font-medium py-2.5 rounded-full hover:bg-white transition-colors shadow-sm">Quick View</button>
+                  <button onclick="addToCartDirect(${p.id})" class="w-10 bg-brand-900 text-white rounded-full flex items-center justify-center hover:bg-brand-800 transition-colors shadow-sm shrink-0"><span class="iconify text-sm" data-icon="mdi:plus"></span></button>
+                </div>
+              </div>
+              <div class="p-3 md:p-4">
+                <p class="text-[10px] font-semibold uppercase tracking-wider text-camel-400 mb-0.5">${p.brand}</p>
+                <h4 class="text-sm font-medium text-gray-900 truncate">${p.name}</h4>
+                <div class="flex items-center gap-2 mt-1.5">
+                  <span class="text-sm font-bold text-brand-900">SAR ${p.price}</span>
+                  <span class="text-xs text-gray-400 line-through">SAR ${p.original}</span>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function getProductsByFilter(filter) {
+      return filter === 'all' ? allProducts : allProducts.filter(p => p.category === filter);
+    }
+
+    function filterProducts(filter) {
+      renderProducts(getProductsByFilter(filter), 'products-grid');
+      document.querySelectorAll('.filter-btn').forEach(btn => { btn.classList.remove('active'); if (btn.dataset.filter === filter) btn.classList.add('active'); });
+      updateFilterStyles();
+      document.getElementById('products').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function updateFilterStyles() {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.classList.contains('active')) { btn.style.background = '#1B3A36'; btn.style.color = '#fff'; btn.style.borderColor = '#1B3A36'; }
+        else { btn.style.background = 'transparent'; btn.style.color = '#6B6B6B'; btn.style.borderColor = '#e5e7eb'; }
+      });
+    }
+
+    let loadMoreCount = 0;
+    function loadMore() {
+      loadMoreCount++;
+      if (loadMoreCount >= 2) { const b = document.getElementById('load-more-btn'); b.textContent = 'No More Products'; b.disabled = true; b.classList.add('opacity-50', 'cursor-not-allowed'); }
+      showToast('Loading more products...', 'info');
+    }
+
+    // ========== CART ==========
+    function findProduct(id) { return allProducts.find(p => p.id === id) || newArrivals.find(p => p.id === id); }
+
+    function addToCartDirect(id) {
+      const product = findProduct(id); if (!product) return;
+      addToCart(product, product.sizes[Math.floor(product.sizes.length / 2)], 1);
+    }
+
+    function addToCart(product, size, qty) {
+      const existing = cart.find(item => item.id === product.id && item.size === size);
+      if (existing) existing.qty += qty;
+      else cart.push({ id: product.id, name: product.name, brand: product.brand, price: product.price, image: product.image, size, qty });
+      updateCartUI();
+      showToast(`${product.name} added to bag!`, 'success');
+    }
+
+    function removeFromCart(index) { cart.splice(index, 1); updateCartUI(); }
+
+    function updateCartQty(index, delta) { cart[index].qty += delta; if (cart[index].qty <= 0) cart.splice(index, 1); updateCartUI(); }
+
+    function updateCartUI() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const countEl = document.getElementById('cart-count');
+      if (count > 0) { countEl.textContent = count; countEl.classList.remove('hidden'); } else countEl.classList.add('hidden');
+      document.getElementById('cart-drawer-count').textContent = `(${count})`;
+      const listEl = document.getElementById('cart-list'), emptyEl = document.getElementById('cart-empty'), footerEl = document.getElementById('cart-footer');
+      if (cart.length === 0) { listEl.classList.add('hidden'); emptyEl.classList.remove('hidden'); footerEl.classList.add('hidden'); }
+      else {
+        listEl.classList.remove('hidden'); emptyEl.classList.add('hidden'); footerEl.classList.remove('hidden');
+        listEl.innerHTML = cart.map((item, i) => `
+          <div class="flex gap-4 bg-gray-50 rounded-xl p-3">
+            <div class="w-20 h-24 rounded-lg overflow-hidden shrink-0 bg-gray-100"><img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover"></div>
+            <div class="flex-1 min-w-0">
+              <p class="text-[10px] text-camel-400 font-semibold uppercase tracking-wider">${item.brand}</p>
+              <p class="text-sm font-medium text-gray-900 truncate">${item.name}</p>
+              <p class="text-xs text-gray-400 mt-0.5">Size: ${item.size}</p>
+              <div class="flex items-center justify-between mt-2">
+                <div class="flex items-center border border-gray-200 rounded-full">
+                  <button onclick="updateCartQty(${i},-1)" class="w-7 h-7 flex items-center justify-center text-gray-400 hover:text-brand-900 text-xs">−</button>
+                  <span class="w-6 text-center text-xs font-medium">${item.qty}</span>
+                  <button onclick="updateCartQty(${i},1)" class="w-7 h-7 flex items-center justify-center text-gray-400 hover:text-brand-900 text-xs">+</button>
+                </div>
+                <span class="text-sm font-bold text-brand-900">SAR ${item.price * item.qty}</span>
+              </div>
+            </div>
+            <button onclick="removeFromCart(${i})" class="self-start text-gray-300 hover:text-red-500 transition-colors"><span class="iconify text-lg" data-icon="mdi:close"></span></button>
+          </div>`).join('');
+        const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        const delivery = subtotal >= 300 ? 0 : 25;
+        document.getElementById('cart-subtotal').textContent = `SAR ${subtotal}`;
+        document.getElementById('cart-delivery').textContent = delivery === 0 ? 'Free' : `SAR ${delivery}`;
+        document.getElementById('cart-delivery').className = delivery === 0 ? 'text-sm font-medium text-emerald-600' : 'text-sm font-medium text-gray-900';
+        document.getElementById('cart-total').textContent = `SAR ${subtotal + delivery}`;
+      }
+    }
+
+    function openCart() { document.getElementById('cart-drawer').classList.add('open'); document.getElementById('cart-overlay').classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeCart() { document.getElementById('cart-drawer').classList.remove('open'); document.getElementById('cart-overlay').classList.remove('active'); document.body.style.overflow = ''; }
+    function checkout() { if (!cart.length) return; showToast('Redirecting to checkout... (Demo)', 'success'); }
+
+    // ========== QUICK VIEW ==========
+    function openQuickView(id) {
+      currentQvProduct = findProduct(id); if (!currentQvProduct) return;
+      selectedSize = null; qvQty = 1;
+      const discount = Math.round((1 - currentQvProduct.price / currentQvProduct.original) * 100);
+      document.getElementById('qv-image').src = currentQvProduct.image;
+      document.getElementById('qv-brand').textContent = currentQvProduct.brand;
+      document.getElementById('qv-name').textContent = currentQvProduct.name;
+      document.getElementById('qv-price').textContent = `SAR ${currentQvProduct.price}`;
+      document.getElementById('qv-original').textContent = `SAR ${currentQvProduct.original}`;
+      document.getElementById('qv-discount').textContent = `-${discount}%`;
+      document.getElementById('qv-qty').textContent = '1';
+      document.getElementById('qv-sizes').innerHTML = currentQvProduct.sizes.map(s => `<button onclick="selectSize('${s}',this)" class="size-btn text-xs font-medium px-4 py-2 rounded-full border border-gray-200 hover:border-brand-900 transition-all">${s}</button>`).join('');
+      document.getElementById('qv-modal').classList.add('active');
+      document.getElementById('qv-overlay').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeQuickView() { document.getElementById('qv-modal').classList.remove('active'); document.getElementById('qv-overlay').classList.remove('active'); document.body.style.overflow = ''; }
+    function selectSize(size, el) { selectedSize = size; document.querySelectorAll('#qv-sizes .size-btn').forEach(b => b.classList.remove('active')); el.classList.add('active'); }
+    function changeQvQty(delta) { qvQty = Math.max(1, qvQty + delta); document.getElementById('qv-qty').textContent = qvQty; }
+    function addFromQuickView() {
+      if (!currentQvProduct) return;
+      if (!selectedSize) { showToast('Please select a size', 'error'); return; }
+      addToCart(currentQvProduct, selectedSize, qvQty);
+      closeQuickView(); setTimeout(openCart, 300);
+    }
+
+    // ========== WISHLIST ==========
+    function toggleWishlistItem(id) {
+      const idx = wishlist.indexOf(id);
+      if (idx > -1) { wishlist.splice(idx, 1); showToast('Removed from wishlist', 'info'); }
+      else { wishlist.push(id); showToast('Added to wishlist ❤️', 'success'); }
+      const wcEl = document.getElementById('wishlist-count');
+      if (wishlist.length > 0) { wcEl.textContent = wishlist.length; wcEl.classList.remove('hidden'); } else wcEl.classList.add('hidden');
+      renderProducts(getCurrentFilteredProducts(), 'products-grid');
+      renderProducts(newArrivals, 'new-arrivals-grid');
+    }
+    function toggleWishlist() { showToast(`You have ${wishlist.length} item(s) in wishlist`, 'info'); }
+    function getCurrentFilteredProducts() { const a = document.querySelector('.filter-btn.active'); return getProductsByFilter(a ? a.dataset.filter : 'all'); }
+
+    // ========== TOAST ==========
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const colors = { success: 'bg-emerald-500', error: 'bg-red-500', info: 'bg-brand-900' };
+      const icons = { success: 'mdi:check-circle', error: 'mdi:alert-circle', info: 'mdi:information' };
+      const toast = document.createElement('div');
+      toast.className = `toast-item flex items-center gap-3 ${colors[type]} text-white px-5 py-3 rounded-xl shadow-lg max-w-xs`;
+      toast.innerHTML = `<span class="iconify text-lg" data-icon="${icons[type]}"></span><span class="text-sm font-medium">${msg}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => { toast.classList.add('removing'); setTimeout(() => toast.remove(), 300); }, 2500);
+    }
+
+    // ========== SEARCH ==========
+    document.getElementById('search-btn').addEventListener('click', () => { document.getElementById('search-modal').classList.add('active'); document.body.style.overflow = 'hidden'; setTimeout(() => document.getElementById('search-input').focus(), 100); });
+    document.getElementById('search-close').addEventListener('click', () => { document.getElementById('search-modal').classList.remove('active'); document.body.style.overflow = ''; });
+
+    // ========== MOBILE MENU ==========
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => { document.getElementById('mobile-drawer').style.transform = 'translateX(0)'; document.getElementById('mobile-overlay').classList.add('active'); document.body.style.overflow = 'hidden'; });
+    function closeMobileMenu() { document.getElementById('mobile-drawer').style.transform = 'translateX(-100%)'; document.getElementById('mobile-overlay').classList.remove('active'); document.body.style.overflow = ''; }
+    document.getElementById('mobile-close').addEventListener('click', closeMobileMenu);
+    document.getElementById('mobile-overlay').addEventListener('click', closeMobileMenu);
+    document.querySelectorAll('.mobile-nav-link').forEach(l => l.addEventListener('click', closeMobileMenu));
+
+    // ========== CART DRAWER EVENTS ==========
+    document.getElementById('cart-btn').addEventListener('click', openCart);
+    document.getElementById('cart-close').addEventListener('click', closeCart);
+    document.getElementById('cart-overlay').addEventListener('click', closeCart);
+    document.getElementById('qv-overlay').addEventListener('click', closeQuickView);
+
+    // ========== NEWSLETTER ==========
+    document.getElementById('newsletter-form').addEventListener('submit', function (e) { e.preventDefault(); if (document.getElementById('email-input').value) { showToast("Welcome! You're subscribed 🎉", 'success'); document.getElementById('email-input').value = ''; } });
+
+    // ========== SCROLL REVEAL ==========
+    const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+    // ========== SMOOTH SCROLL ==========
+    document.querySelectorAll('a[href^="#"]').forEach(a => { a.addEventListener('click', function (e) { const t = document.querySelector(this.getAttribute('href')); if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }); });
+
+    // ========== OPEN STATUS ==========
+    function updateOpenStatus() {
+      const now = new Date(), h = now.getHours(), d = now.getDay();
+      let isOpen = d === 5 ? (h >= 14 || h < 1) : (h >= 10 || h < 1);
+      const statusText = isOpen ? 'Open Now — Closes 1 AM' : 'Currently Closed';
+      const statusColor = isOpen ? 'text-emerald-600' : 'text-red-500';
+      document.getElementById('hero-status').textContent = statusText;
+      document.getElementById('hero-status').className = `text-sm font-semibold ${statusColor}`;
+      document.getElementById('contact-status').textContent = isOpen ? 'Open Now' : 'Currently Closed';
+      document.getElementById('contact-status').className = `text-xs font-medium ${statusColor}`;
+    }
+    updateOpenStatus();
+
+    // ========== INIT ==========
+    renderProducts(allProducts, 'products-grid');
+    renderProducts(newArrivals, 'new-arrivals-grid');
+    updateFilterStyles();
+  </script>
+</body>
+
+</html>
